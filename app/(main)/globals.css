@@ -1,17 +1,66 @@
 @import "tailwindcss";
 
-@font-face {
-    font-family: 'TAN-Pearl';
-    src: url('/FONTS/tan-pearl.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 258.3 89.5% 58.4%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 258.3 89.5% 58.4%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 258.3 89.5% 58.4%;
+    --radius: 0.75rem;
+    --purple-500: 258.3 89.5% 58.4%;
+    --purple-600: 258.3 89.5% 52%;
+    --purple-400: 258.3 89.5% 66%;
   }
-  @font-face {
-    font-family: 'Sarpanch';
-    src: url('/FONTS/Sarpanch-Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 258.3 89.5% 58.4%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 258.3 89.5% 58.4%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 258.3 89.5% 58.4%;
   }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
   /* Add these styles to your CSS file */
 @keyframes blob-movement {
   0% {
@@ -147,4 +196,62 @@
     transform: translate(-50%, -50%) scale(1) rotate(0deg);
     border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
   }
+}
+
+/* Card hover effects */
+.card-hover-effect {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover-effect:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Marquee container */
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/* Handle missing images gracefully */
+img[src*="placeholder.svg"] {
+  background: linear-gradient(135deg, #f1f3f4 0%, #e8eaed 100%);
+  border: 1px solid #e1e5e9;
+}
+
+/* Enhanced hover effects for dark theme */
+.card-hover-effect:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(139, 92, 246, 0.3), 0 10px 10px -5px rgba(139, 92, 246, 0.1);
+}
+
+/* Purple-500 utility classes */
+.bg-purple-500 {
+  background-color: hsl(var(--purple-500));
+}
+
+.text-purple-500 {
+  color: hsl(var(--purple-500));
+}
+
+.border-purple-500 {
+  border-color: hsl(var(--purple-500));
+}
+
+.bg-purple-500\/10 {
+  background-color: hsl(var(--purple-500) / 0.1);
+}
+
+.bg-purple-500\/20 {
+  background-color: hsl(var(--purple-500) / 0.2);
+}
+
+.hover\:bg-purple-500:hover {
+  background-color: hsl(var(--purple-500));
+}
+
+.hover\:text-purple-500:hover {
+  color: hsl(var(--purple-500));
 }

@@ -252,20 +252,25 @@ export function WebGLRendererConfig() {
 export function World(props: WorldProps) {
   const { globeConfig } = props;
   const [isMounted, setIsMounted] = useState(false);
+  const sceneRef = useRef<Scene | null>(null);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  if (!isMounted) {
+  useEffect(() => {
+    if (isMounted && !sceneRef.current) {
+      sceneRef.current = new Scene();
+      sceneRef.current.fog = new Fog(0xffffff, 400, 2000);
+    }
+  }, [isMounted]);
+
+  if (!isMounted || !sceneRef.current) {
     return null; // Don't render on server-side
   }
-
-  const scene = new Scene();
-  scene.fog = new Fog(0xffffff, 400, 2000);
   
   return (
-    <Canvas scene={scene} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
+    <Canvas scene={sceneRef.current} camera={new PerspectiveCamera(50, aspect, 180, 1800)}>
       <WebGLRendererConfig />
       <ambientLight color={globeConfig.ambientLight} intensity={0.6} />
       <directionalLight

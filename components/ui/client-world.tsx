@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-// import { World as OriginalWorld } from './globe';
+import SimpleGlobe from './simple-globe';
 import type { WorldProps } from './globe';
 
 export default function ClientWorld(props: WorldProps) {
@@ -12,15 +12,13 @@ export default function ClientWorld(props: WorldProps) {
   }, []);
 
   if (!isMounted) {
-    return <div className="w-full h-full bg-black/20" />; // Placeholder during SSR
+    return (
+      <div className="w-full h-full bg-black/20 flex items-center justify-center">
+        <div className="text-white text-sm">Loading Globe...</div>
+      </div>
+    );
   }
 
-  // Temporarily return a placeholder to test if Globe is causing the issue
-  return (
-    <div className="w-full h-full bg-black/20 flex items-center justify-center">
-      <div className="text-white text-sm">Globe Component Placeholder</div>
-    </div>
-  );
-  
-  // return <OriginalWorld {...props} />;
+  // Use the simple 2D canvas globe instead of the complex Three.js version
+  return <SimpleGlobe {...props} />;
 }
